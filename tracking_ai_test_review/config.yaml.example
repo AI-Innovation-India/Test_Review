@@ -1,0 +1,52 @@
+# Tracking AI Test Review System — Pipeline Configuration
+# Copy this file to config.yaml and fill in your values.
+
+# ─── Application identity ────────────────────────────────────────────────────
+app_domain: "Cold chain fleet management web portal"
+v1_version: "Tracking (v1)"
+v2_version: "Tracking Next (v2)"
+v2_app_url: "https://staging.trakingnext.example.com"
+
+# ─── Test coverage scope ────────────────────────────────────────────────────
+v2_modules_in_scope:
+  - authentication
+  - fleet-management
+  - trip-tracking
+  - reporting
+
+# ─── V2 improvement context (helps AI distinguish intentional changes from gaps)
+v2_improvements: |
+  - SSO authentication replaces legacy username/password form login
+  - Enhanced dashboard with real-time sensor data visualization
+  - Trip Report renamed to Journey Summary (same data, new UI)
+  - Bulk operations on fleet table (select all, bulk export, bulk archive) — NEW
+  - Improved mobile responsiveness throughout
+
+# ─── Risk areas (used to prioritize coverage gap findings)
+risk_areas: "authentication flow, real-time data display, report generation, bulk operations"
+
+# ─── Auth context for test execution ────────────────────────────────────────
+# Credentials resolved from environment variables at runtime (never hardcode here)
+auth_context:
+  username: "env:QA_USERNAME"    # reads QA_USERNAME from .env
+  password: "env:QA_PASSWORD"    # reads QA_PASSWORD from .env
+
+# ─── Browser configuration (Layer 2) ────────────────────────────────────────
+browser_config:
+  browser: "chromium"            # chromium | firefox | webkit
+  headless: true                 # false = show browser window (useful for debugging)
+  viewport:
+    width: 1440
+    height: 900
+  timeout_ms: 30000              # 30s default step timeout
+
+# ─── Output directories ──────────────────────────────────────────────────────
+output_dir: "results"
+screenshots_dir: "results/screenshots"
+
+# ─── Azure DevOps (V1 test source) — used with --fetch-from-azure flag ──────
+# Leave commented out if you're providing v1_tests.json directly
+# azure_devops:
+#   org_url: "env:AZURE_DEVOPS_ORG_URL"
+#   project: "env:AZURE_DEVOPS_PROJECT"
+#   test_plan: "123"               # Your V1 test plan ID

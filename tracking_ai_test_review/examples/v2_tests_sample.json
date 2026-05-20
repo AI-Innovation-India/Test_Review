@@ -1,0 +1,159 @@
+{
+  "version": "Tracking Next (v2)",
+  "source": "local",
+  "generated_at": "2026-05-20T10:00:00Z",
+  "modules_in_scope": [
+    "authentication",
+    "fleet-management"
+  ],
+  "total_tests": 3,
+  "tests": [
+    {
+      "test_id": "TC_V2_AUTH_001",
+      "feature_area": "authentication",
+      "scenario_name": "SSO login flow (new in v2)",
+      "preconditions": [
+        "SSO provider available",
+        "App is on login page"
+      ],
+      "steps": [
+        {
+          "action": "click",
+          "target": "SSO Login button",
+          "value": null
+        },
+        {
+          "action": "wait_for_element",
+          "target": "SSO provider login form",
+          "value": null
+        },
+        {
+          "action": "fill",
+          "target": "Email field",
+          "value": "qa@company.com"
+        },
+        {
+          "action": "click",
+          "target": "Next button",
+          "value": null
+        }
+      ],
+      "expected_result": "User redirected to /dashboard after SSO callback. Session established.",
+      "priority": "P1",
+      "coverage_area": "auth",
+      "intent": "Validate new SSO authentication flow in v2",
+      "selector_hints": [
+        "[data-testid='sso-login-btn']",
+        "[data-testid='sso-email-input']"
+      ],
+      "tags": [
+        "smoke",
+        "auth",
+        "new_feature"
+      ],
+      "confidence": "medium",
+      "flags": [],
+      "source_version": "v2"
+    },
+    {
+      "test_id": "TC_V2_FLEET_001",
+      "feature_area": "fleet-management",
+      "scenario_name": "View fleet list with active filters (v2 updated UI)",
+      "preconditions": [
+        "User is logged in via SSO",
+        "Fleet data exists with at least 3 vehicles"
+      ],
+      "steps": [
+        {
+          "action": "navigate",
+          "target": "/fleet",
+          "value": null
+        },
+        {
+          "action": "wait_for_element",
+          "target": "Fleet table loaded",
+          "value": "visible"
+        },
+        {
+          "action": "click",
+          "target": "Advanced Filters button",
+          "value": null
+        },
+        {
+          "action": "select",
+          "target": "Status dropdown",
+          "value": "Active"
+        }
+      ],
+      "expected_result": "Fleet table shows only active vehicles. Count badge updated.",
+      "priority": "P1",
+      "coverage_area": "data_entry",
+      "intent": "Validate fleet filtering in v2 (new UI)",
+      "selector_hints": [
+        "[data-testid='fleet-table-v2']",
+        "[data-testid='adv-filters-btn']",
+        "[data-testid='status-select']"
+      ],
+      "tags": [
+        "regression",
+        "fleet-mgmt"
+      ],
+      "confidence": "high",
+      "flags": [],
+      "source_version": "v2"
+    },
+    {
+      "test_id": "TC_V2_FLEET_002",
+      "feature_area": "fleet-management",
+      "scenario_name": "Bulk export fleet data (new in v2)",
+      "preconditions": [
+        "User is logged in",
+        "Fleet table with 5+ vehicles visible"
+      ],
+      "steps": [
+        {
+          "action": "navigate",
+          "target": "/fleet",
+          "value": null
+        },
+        {
+          "action": "click",
+          "target": "Select All checkbox",
+          "value": null
+        },
+        {
+          "action": "click",
+          "target": "Bulk Export button",
+          "value": null
+        }
+      ],
+      "expected_result": "Export dialog appears. User can select format (CSV/Excel). File downloads.",
+      "priority": "P2",
+      "coverage_area": "workflow",
+      "intent": "Validate new bulk export feature in v2",
+      "selector_hints": [
+        "[data-testid='select-all-checkbox']",
+        "[data-testid='bulk-export-btn']"
+      ],
+      "tags": [
+        "new_feature",
+        "fleet-mgmt"
+      ],
+      "confidence": "medium",
+      "flags": [
+        "missing_assertion: team did not verify downloaded file content"
+      ],
+      "source_version": "v2"
+    }
+  ],
+  "v2_coverage_summary": {
+    "auth": 1,
+    "navigation": 0,
+    "data_entry": 1,
+    "validation": 0,
+    "workflow": 1,
+    "integration": 0,
+    "edge_case": 0,
+    "error_handling": 0
+  }
+}

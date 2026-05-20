@@ -1,0 +1,109 @@
+{
+  "version": "Tracking (v1)",
+  "source": "Azure DevOps",
+  "generated_at": "2026-05-20T10:00:00Z",
+  "total_tests": 3,
+  "feature_areas": ["authentication", "fleet-management"],
+  "tests": [
+    {
+      "test_id": "TC_V1_AUTH_001",
+      "feature_area": "authentication",
+      "scenario_name": "Login with valid credentials (form-based)",
+      "preconditions": [
+        "User account exists (qa@company.com)",
+        "App is on login page"
+      ],
+      "steps": [
+        {
+          "action": "fill",
+          "target": "Username field",
+          "value": "qa@company.com"
+        },
+        {
+          "action": "fill",
+          "target": "Password field",
+          "value": "env:QA_PASSWORD"
+        },
+        {
+          "action": "click",
+          "target": "Login button",
+          "value": null
+        }
+      ],
+      "expected_result": "User redirected to /dashboard. Username visible in top-right header.",
+      "priority": "P1",
+      "coverage_area": "auth",
+      "intent": "Validate standard form-based login flow for registered users",
+      "selector_hints": [
+        "#username",
+        "#password",
+        "[data-testid='login-btn']"
+      ],
+      "tags": [
+        "smoke",
+        "auth",
+        "regression"
+      ],
+      "confidence": "high",
+      "flags": [],
+      "source_version": "v1"
+    },
+    {
+      "test_id": "TC_V1_FLEET_001",
+      "feature_area": "fleet-management",
+      "scenario_name": "View fleet list with active filters",
+      "preconditions": [
+        "User is logged in",
+        "Fleet data exists with at least 3 vehicles"
+      ],
+      "steps": [
+        {
+          "action": "navigate",
+          "target": "/fleet",
+          "value": null
+        },
+        {
+          "action": "wait_for_element",
+          "target": "Fleet table",
+          "value": "visible"
+        },
+        {
+          "action": "click",
+          "target": "Filter button",
+          "value": null
+        },
+        {
+          "action": "select",
+          "target": "Status filter",
+          "value": "Active"
+        }
+      ],
+      "expected_result": "Fleet table shows only active vehicles. Count displayed: X vehicles. All rows have 'Active' status.",
+      "priority": "P1",
+      "coverage_area": "data_entry",
+      "intent": "Validate fleet filtering by status",
+      "selector_hints": [
+        "[data-testid='fleet-table']",
+        "[data-testid='filter-btn']",
+        "select[name='status']"
+      ],
+      "tags": [
+        "regression",
+        "fleet-mgmt"
+      ],
+      "confidence": "high",
+      "flags": [],
+      "source_version": "v1"
+    }
+  ],
+  "v1_coverage_summary": {
+    "auth": 1,
+    "navigation": 0,
+    "data_entry": 1,
+    "validation": 0,
+    "workflow": 0,
+    "integration": 0,
+    "edge_case": 0,
+    "error_handling": 0
+  }
+}
